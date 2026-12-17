@@ -1,12 +1,19 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  justify-content: space-between;
+}
 .container {
   display: flex;
   height: fit-content;
-  gap: 1px;
+  gap: 5px;
+  justify-content: space-between;
 }
 .container div {
-  border: 2px solid black;
   width: 30px;
+  background-color: #e7dfdf;
 }
 body div {
-  border: 2px solid black;
+  height: 20px;
 }
