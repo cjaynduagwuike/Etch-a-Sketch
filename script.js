@@ -13,6 +13,10 @@ while (divs < 15) {
 const container = document.querySelectorAll(".container");
 
 container.forEach((item) => {
-  let div = document.createElement("div");
-  item.appendChild(div);
+  let divContainers = 0;
+  while (divContainers < 16) {
+    let div = document.createElement("div");
+    item.appendChild(div);
+    divContainers += 1;
+  }
 });
