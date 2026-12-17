@@ -1,26 +1,30 @@
 const body = document.querySelector("body");
 
-let divs = 16;
+function createDivs(num = 16) {
+  let numContainerDivs = num;
+  body.replaceChildren();
 
-function createDivsInBody(num) {
-  while (num > 0) {
+  while (numContainerDivs > 0) {
     let div = document.createElement("div");
     div.classList.add("container");
     body.appendChild(div);
-    num -= 1;
+    numContainerDivs -= 1;
   }
-}
 
-function createDivsInContainer(num) {
+  const container = document.querySelectorAll(".container");
   container.forEach((item) => {
-    while (num > 0) {
+    let numChildDivs = num;
+
+    while (numChildDivs > 0) {
       let div = document.createElement("div");
       div.classList.add("childDiv");
       item.appendChild(div);
-      num -= 1;
+      numChildDivs -= 1;
     }
   });
 }
+
+createDivs();
 
 const btn = document.querySelector("button");
 
@@ -37,14 +41,10 @@ btn.addEventListener("click", () => {
       continue;
     } else {
       isValid = false;
-      createDivsInBody(btnPrompt);
-      createDivsInContainer(btnPrompt);
+      createDivs(btnPrompt);
     }
   }
 });
-const container = document.querySelectorAll(".container");
-createDivsInBody(16);
-createDivsInContainer(16);
 
 body.addEventListener("mouseover", (event) => {
   const targetElement = event.target.closest(".childDiv");
