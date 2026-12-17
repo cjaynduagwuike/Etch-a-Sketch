@@ -1,13 +1,13 @@
-const body = document.querySelector(".grid-container");
+const gridContainer = document.querySelector(".grid-container");
 
 function createDivs(num = 16) {
   let numContainerDivs = num;
-  body.replaceChildren();
+  gridContainer.replaceChildren();
 
   while (numContainerDivs > 0) {
     let div = document.createElement("div");
     div.classList.add("container");
-    body.appendChild(div);
+    gridContainer.appendChild(div);
     numContainerDivs -= 1;
   }
 
@@ -46,7 +46,7 @@ btn.addEventListener("click", () => {
   }
 });
 
-body.addEventListener("mouseover", (event) => {
+gridContainer.addEventListener("mouseover", (event) => {
   const targetElement = event.target.closest(".childDiv");
   if (!targetElement) {
     return;
@@ -54,7 +54,7 @@ body.addEventListener("mouseover", (event) => {
   targetElement.style.backgroundColor = "red";
 });
 
-body.addEventListener("mouseout", (event) => {
+gridContainer.addEventListener("mouseout", (event) => {
   const targetElement = event.target.closest(".childDiv");
   if (!targetElement) {
     return;
