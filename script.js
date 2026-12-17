@@ -37,7 +37,7 @@ btn.addEventListener("click", () => {
         "How many boxes do you wnat on the grid? (Must be less than 100!!): ",
       ),
     );
-    if (btnPrompt >= 100) {
+    if (btnPrompt >= 100 || btnPrompt === NaN || btnPrompt < 0) {
       continue;
     } else {
       isValid = false;
