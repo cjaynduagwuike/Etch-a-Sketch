@@ -1,6 +1,15 @@
 .container {
   display: flex;
+  height: 100vh;
+  gap: 1px;
 }
 .container div {
+  border: 2px solid black;
+  width: 30px;
+}
+body {
+  display: flex;
+}
+body div {
   border: 2px solid black;
 }
