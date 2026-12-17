@@ -1,10 +1,18 @@
 const body = document.querySelector("body");
-const container = document.querySelector(".container");
 
 let containers = 0;
-while (containers < 16) {
+let divs = 0;
+
+while (divs < 15) {
   let div = document.createElement("div");
+  div.classList.add("container");
   body.appendChild(div);
-  container.appendChild(div);
-  containers += 1;
+  divs += 1;
 }
+
+const container = document.querySelectorAll(".container");
+
+container.forEach((item) => {
+  let div = document.createElement("div");
+  item.appendChild(div);
+});
