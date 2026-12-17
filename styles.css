@@ -12,6 +12,7 @@ body {
 }
 .container div {
   width: 30px;
+  height: 30px;
   background-color: #e7dfdf;
 }
 body div {
