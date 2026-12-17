@@ -1,4 +1,4 @@
-const body = document.querySelector("body");
+const body = document.querySelector(".grid-container");
 
 function createDivs(num = 16) {
   let numContainerDivs = num;
