@@ -26,13 +26,14 @@ function createDivs(num = 16) {
 
 createDivs();
 
-const btn = document.querySelector("button");
+const btn = document.querySelector(".btn");
+let btnPrompt;
 
 btn.addEventListener("click", () => {
   let isValid = true;
 
   while (isValid) {
-    let btnPrompt = parseInt(
+    btnPrompt = parseInt(
       prompt(
         "How many boxes do you wnat on the grid? (Must be less than 100!!): ",
       ),
@@ -57,12 +58,8 @@ gridContainer.addEventListener("mouseover", (event) => {
   targetElement.style.backgroundColor = `rgb(${randomNumber()}, ${randomNumber()}, ${randomNumber()})`;
 });
 
-gridContainer.addEventListener("mouseout", (event) => {
-  const targetElement = event.target.closest(".childDiv");
-  if (!targetElement) {
-    return;
-  }
-  setTimeout(() => {
-    targetElement.style.backgroundColor = "#e7dfdf";
-  }, 500);
+const clearBtn = document.querySelector(".clear-btn");
+
+clearBtn.addEventListener("click", () => {
+  createDivs(btnPrompt);
 });

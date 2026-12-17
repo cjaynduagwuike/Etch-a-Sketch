@@ -10,12 +10,14 @@ body {
 .container {
   display: flex;
   height: fit-content;
+  flex: 1;
   gap: 10px;
   justify-content: space-between;
 }
 .childDiv {
   width: 30px;
   height: 30px;
+  flex: 1;
   background-color: #e7dfdf;
 }
 .grid-container div {
