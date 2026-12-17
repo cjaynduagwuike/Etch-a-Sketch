@@ -1,25 +1,50 @@
 const body = document.querySelector("body");
 
-let divs = 0;
+let divs = 16;
 
-while (divs < 15) {
-  let div = document.createElement("div");
-  div.classList.add("container");
-  body.appendChild(div);
-  divs += 1;
+function createDivsInBody(num) {
+  while (num > 0) {
+    let div = document.createElement("div");
+    div.classList.add("container");
+    body.appendChild(div);
+    num -= 1;
+  }
 }
 
-const container = document.querySelectorAll(".container");
+function createDivsInContainer(num) {
+  container.forEach((item) => {
+    while (num > 0) {
+      let div = document.createElement("div");
+      div.classList.add("childDiv");
+      item.appendChild(div);
+      num -= 1;
+    }
+  });
+}
 
-container.forEach((item) => {
-  let divContainers = 0;
-  while (divContainers < 16) {
-    let div = document.createElement("div");
-    div.classList.add("childDiv");
-    item.appendChild(div);
-    divContainers += 1;
+const btn = document.querySelector("button");
+
+btn.addEventListener("click", () => {
+  let isValid = true;
+
+  while (isValid) {
+    let btnPrompt = parseInt(
+      prompt(
+        "How many boxes do you wnat on the grid? (Must be less than 100!!): ",
+      ),
+    );
+    if (btnPrompt >= 100) {
+      continue;
+    } else {
+      isValid = false;
+      createDivsInBody(btnPrompt);
+      createDivsInContainer(btnPrompt);
+    }
   }
 });
+const container = document.querySelectorAll(".container");
+createDivsInBody(16);
+createDivsInContainer(16);
 
 body.addEventListener("mouseover", (event) => {
   const targetElement = event.target.closest(".childDiv");
