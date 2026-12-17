@@ -61,5 +61,9 @@ gridContainer.addEventListener("mouseover", (event) => {
 const clearBtn = document.querySelector(".clear-btn");
 
 clearBtn.addEventListener("click", () => {
-  createDivs(btnPrompt);
+  if (Number.isNaN(btnPrompt)) {
+    return;
+  } else {
+    createDivs(btnPrompt);
+  }
 });
