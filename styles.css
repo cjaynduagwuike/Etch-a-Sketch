@@ -10,7 +10,7 @@ body {
 .container {
   display: flex;
   height: fit-content;
-  gap: 5px;
+  gap: 10px;
   justify-content: space-between;
 }
 .childDiv {

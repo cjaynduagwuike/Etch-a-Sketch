@@ -46,12 +46,15 @@ btn.addEventListener("click", () => {
   }
 });
 
+function randomNumber(max = 255, min = 0) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 gridContainer.addEventListener("mouseover", (event) => {
   const targetElement = event.target.closest(".childDiv");
   if (!targetElement) {
     return;
   }
-  targetElement.style.backgroundColor = "red";
+  targetElement.style.backgroundColor = `rgb(${randomNumber()}, ${randomNumber()}, ${randomNumber()})`;
 });
 
 gridContainer.addEventListener("mouseout", (event) => {
